@@ -6,6 +6,7 @@
 - [Dataset](#dataset)
 - [Weights](#weights)
 - [Space](#space)
+- [Method](#method)
 
 # Version 2
 
@@ -65,3 +66,7 @@ https://huggingface.co/ljw20180420/COP_COP_mouse_C2H2
 # Space
 
 https://huggingface.co/spaces/ljw20180420/COP
+
+# Method
+
+[Here](/paper/tex/paper.tex).
