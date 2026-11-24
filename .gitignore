@@ -26,13 +26,10 @@ tmp_b_c.txt
 /preprocess/know_motif/factorbook/complete-factorbook-catalog.meme
 /preprocess/know_motif/factorbook/complete-factorbook-catalog.meme.corrected
 /preprocess/know_motif/factorbook/factorbook_chipseq_meme_motifs.tsv
-/AI_models/bind_transformer/checkpoints
-/AI_models/bind_transformer/pipeline
 /AI_models/DeepZF/Data
 /AI_models/DeepZF/BindZF_predictor/code/model.p
 /AI_models/DeepZF/Results
 /AI_models/DeepZF/zinc_finger_protein_motifs
-reference
 /AI_models/bind_transformer/config_custom.ini
 *.bak
 /AI_models/DeepZF/bench.log
