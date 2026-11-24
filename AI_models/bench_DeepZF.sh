@@ -39,10 +39,10 @@ do
 done
 
 # 计算锌指结合概率
-DeepZF/.conda/bin/python DeepZF/BindZF_predictor/code/main_bindzfpredictor_predict.py -in DeepZF/zinc_finger_protein_motifs/DeepZF_input.csv -out DeepZF/zinc_finger_protein_motifs/BindZF_output.txt -m DeepZF/BindZF_predictor/code/model.p -e DeepZF/BindZF_predictor/code/encoder.p -r 1
+/home/ljw/new_fold/projects/COP/DeepZF/.conda/bin/python DeepZF/BindZF_predictor/code/main_bindzfpredictor_predict.py -in DeepZF/zinc_finger_protein_motifs/DeepZF_input.csv -out DeepZF/zinc_finger_protein_motifs/BindZF_output.txt -m DeepZF/BindZF_predictor/code/model.p -e DeepZF/BindZF_predictor/code/encoder.p -r 1
 
 # 计算锌指PWM
-DeepZF/.conda/bin/python DeepZF/PWMpredictor/code/main_PWMpredictor.py -in DeepZF/zinc_finger_protein_motifs/DeepZF_input.csv -out DeepZF/zinc_finger_protein_motifs/PWM_output.txt -m DeepZF/PWMpredictor/code/transfer_model100.h5
+/home/ljw/new_fold/projects/COP/DeepZF/.conda/bin/python DeepZF/PWMpredictor/code/main_PWMpredictor.py -in DeepZF/zinc_finger_protein_motifs/DeepZF_input.csv -out DeepZF/zinc_finger_protein_motifs/PWM_output.txt -m DeepZF/PWMpredictor/code/transfer_model100.h5
 
 # 合并结果
 paste \
@@ -69,7 +69,7 @@ do
             }
         }
     ' DeepZF/zinc_finger_protein_motifs/merge_output.tsv |
-    matrix2meme -dna |
+    /home/ljw/new_fold/projects/COP/.conda/bin/matrix2meme -dna |
     sed -r "s/^MOTIF .+ .+$/MOTIF $accession/" \
         > DeepZF/zinc_finger_protein_motifs/motifs/$accession.meme
     if [ "$(wc -l < DeepZF/zinc_finger_protein_motifs/motifs/$accession.meme)" -eq 0 ]
@@ -86,7 +86,7 @@ do
                 }
             }
         ' DeepZF/zinc_finger_protein_motifs/merge_output.tsv |
-        matrix2meme -dna |
+        /home/ljw/new_fold/projects/COP/.conda/bin/matrix2meme -dna |
         sed -r "s/^MOTIF .+ .+$/MOTIF $accession/" \
             > DeepZF/zinc_finger_protein_motifs/motifs/$accession.meme
     fi

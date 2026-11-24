@@ -5,10 +5,11 @@ import os
 # 把运行文件夹切换为脚本文件夹
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-from Bio.PDB import PDBParser
-from Bio.PDB.DSSP import DSSP
 import re
 import sys
+
+from Bio.PDB import PDBParser
+from Bio.PDB.DSSP import DSSP
 
 
 def eight_to_three(sec):
@@ -45,9 +46,10 @@ with open(3, "w") as fd:
         # use only the first model
         model = structure[0]
         # DBREF is not in the standard format, delete it temperarily
-        with open(f"get_mmcif_from_alphafoldDB/tmp.{file}", "w") as wd, open(
-            f"get_mmcif_from_alphafoldDB/{file}", "r"
-        ) as rd:
+        with (
+            open(f"get_mmcif_from_alphafoldDB/tmp.{file}", "w") as wd,
+            open(f"get_mmcif_from_alphafoldDB/{file}", "r") as rd,
+        ):
             for line in rd:
                 if not line.startswith("DBREF"):
                     wd.write(line)

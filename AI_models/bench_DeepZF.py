@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import os
+
 from tqdm import tqdm
 
 # 把运行文件夹切换为脚本文件夹
@@ -9,12 +10,10 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 # 读取参数和日志记录器
 from bind_transformer.config import get_config, get_logger
 
-args = get_config(
-    [
-        "bind_transformer/config_default.ini",
-        "bind_transformer/config_custom.ini",
-    ]
-)
+args = get_config([
+    "bind_transformer/config_default.ini",
+    "bind_transformer/config_custom.ini",
+])
 if args.command != "inference":
     raise Exception("command must be inference")
 logger = get_logger(args.log_level)
@@ -27,10 +26,11 @@ from bind_transformer.metric import hard_metric, select_threshold
 logger.warning("load data")
 import subprocess
 from io import StringIO
-import pandas as pd
+
 import numpy as np
-from datasets import load_dataset
+import pandas as pd
 from bind_transformer.load_data import DataCollator, train_validation_test_split
+from datasets import load_dataset
 
 ds_protein = load_dataset(
     "csv",
@@ -68,7 +68,7 @@ def bench_DeepZF(ds, shear_DNA_len):
                 fd.write(f""">{i}\n{example["dna"][start : start + shear_DNA_len]}\n""")
         output = subprocess.run(
             [
-                "fimo",
+                "/home/ljw/new_fold/projects/COP/.conda/bin/fimo",
                 "--best-site",
                 "--thresh",
                 "1",
@@ -100,7 +100,7 @@ def bench_DeepZF(ds, shear_DNA_len):
             ).loc[:, ["index", "pValue"]]
         )
     os.remove("DeepZF/zinc_finger_protein_motifs/tempfile")
-    return pd.concat(dfs).sort_values("index")
+    return pd.concat(dfs).sort_values("index", ignore_index=True)
 
 
 subprocess.run("./bench_DeepZF.sh")
@@ -109,14 +109,19 @@ train_eval_df = pd.concat(
     [
         bench_DeepZF(ds["train"], shear_DNA_len),
         bench_DeepZF(ds["validation"], shear_DNA_len),
-    ]
+    ],
+    ignore_index=True,
 )
+train_eval_df.to_csv("DeepZF/train_eval.csv", index=False)
 best_thres = select_threshold(
     -np.log10(train_eval_df["pValue"]),
-    ds["train"]["bind"] + ds["validation"]["bind"],
+    np.concat([np.array(ds["train"]["bind"]), np.array(ds["validation"]["bind"])]),
     proba=False,
 )
+with open("DeepZF/best_thres", "w") as fd:
+    fd.write(f"{best_thres}\n")
 test_df = bench_DeepZF(ds["test"], shear_DNA_len)
+test_df.to_csv("DeepZF/test.csv", index=False)
 with open("DeepZF/bench.log", "w") as fd:
     fd.write(
         f"""DeepZF\n{hard_metric(-np.log10(test_df["pValue"]) >= best_thres, ds["test"]["bind"])}\n"""
