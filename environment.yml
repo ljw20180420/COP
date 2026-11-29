@@ -33,4 +33,4 @@ dependencies:
     - bioframe
     - py2bit
     - setuptools==81.0.0
-    - common_ai
+    - common_ai==0.1.21
